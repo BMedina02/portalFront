@@ -1,0 +1,327 @@
+/* Grupo Gallegos: navy y neutros dominan, teal para acciones, morado solo en destacados. */
+:root {
+  --gg-navy: #1c3f4a;
+  --gg-titulo: #1c3f4a;
+  --gg-cristal: rgb(255 255 255 / 88%);
+  --gg-borde: #d6e3e0;
+  --gg-sombra: 0 6px 24px rgb(28 63 74 / 8%);
+}
+
+:root[data-mantine-color-scheme='light'] {
+  --mantine-color-body: #f4f8fb;
+  --mantine-color-default-border: #d6e3e0;
+  --mantine-color-yellow-outline: #b45309;
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-body: #0e1f26;
+  --mantine-color-anchor: #66b7c5;
+  --gg-titulo: #e6f1f0;
+  --gg-cristal: rgb(28 63 74 / 55%);
+  --gg-borde: rgb(214 227 224 / 16%);
+  --gg-sombra: 0 6px 24px rgb(0 0 0 / 25%);
+}
+
+/* Aurora discreta de fondo. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(45rem 30rem at 95% 0%, rgb(199 85 224 / 9%), transparent 70%),
+    radial-gradient(45rem 32rem at 0% 100%, rgb(79 157 142 / 14%), transparent 70%);
+  background-color: var(--mantine-color-body);
+  pointer-events: none;
+}
+
+.mantine-AppShell-main {
+  background: transparent;
+}
+
+.mantine-AppShell-header {
+  background: var(--gg-navy);
+  border-bottom: 3px solid #4f9d8e;
+  color: #fff;
+}
+
+.mantine-AppShell-header .mantine-ActionIcon-root,
+.mantine-AppShell-header .mantine-Burger-root {
+  background: transparent;
+  border-color: rgb(255 255 255 / 30%);
+  color: #fff;
+  --burger-color: #fff;
+}
+
+.mantine-AppShell-navbar {
+  background: var(--gg-cristal);
+  border-color: var(--gg-borde);
+  backdrop-filter: blur(10px);
+}
+
+h1.mantine-Title-root,
+h2.mantine-Title-root,
+h3.mantine-Title-root,
+h4.mantine-Title-root {
+  color: var(--gg-titulo);
+}
+
+.mantine-Card-root {
+  background: var(--gg-cristal);
+  border-color: var(--gg-borde);
+  box-shadow: var(--gg-sombra);
+  backdrop-filter: blur(10px);
+}
+
+.mantine-NavLink-root {
+  border-radius: var(--mantine-radius-lg);
+  font-weight: 700;
+}
+
+.mantine-NavLink-root[data-active],
+.mantine-NavLink-root[data-active]:hover {
+  background: #08758a;
+  color: #fff;
+}
+
+.mantine-Button-root,
+.mantine-InputWrapper-label {
+  font-weight: 700;
+}
+
+.gg-indicador[aria-pressed='true'] {
+  border-color: #08758a;
+  box-shadow: 0 0 0 2px #08758a;
+}
+
+.gg-indicador:focus-visible {
+  outline: 2px solid #08758a;
+  outline-offset: 3px;
+}
+
+.gg-portada {
+  position: relative;
+  overflow: hidden;
+  padding: var(--mantine-spacing-xl);
+  border-radius: 20px;
+  background:
+    radial-gradient(22rem 14rem at 88% 0%, rgb(199 85 224 / 28%), transparent 70%),
+    linear-gradient(115deg, #1c3f4a 30%, #08758a);
+  box-shadow: var(--gg-sombra);
+  color: #fff;
+}
+
+.gg-portada h2.mantine-Title-root {
+  color: #fff;
+}
+
+.gg-indicador {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.gg-indicador:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgb(28 63 74 / 16%);
+}
+
+.mantine-Table-th {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mantine-color-dimmed);
+  background: rgb(79 157 142 / 10%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-indicador {
+    transition: none;
+  }
+}
+
+/* Animaciones. Solo si el equipo no pide reducir el movimiento. */
+.gg-palomita {
+  fill: none;
+  stroke: #4f9d8e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gg-escalonado > *,
+  .gg-aparece {
+    animation: gg-subir 0.4s ease-out backwards;
+  }
+
+  .gg-escalonado > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .gg-escalonado > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .gg-escalonado > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .gg-aparece {
+    animation-delay: 0.32s;
+  }
+
+  .gg-palomita circle,
+  .gg-palomita path {
+    stroke-dasharray: 1;
+    animation: gg-trazar 0.5s ease-out backwards;
+  }
+
+  .gg-palomita path {
+    animation-delay: 0.45s;
+  }
+
+  .gg-folio {
+    animation: gg-brotar 0.35s 0.8s ease-out backwards;
+  }
+}
+
+@keyframes gg-subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes gg-trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes gg-brotar {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+/* Lo que se puede elegir muestra la mano. */
+.mantine-Radio-label,
+.mantine-Radio-radio,
+.mantine-Select-input,
+.mantine-Select-section,
+/* .mantine-Stepper-step:not(:disabled), */
+.gg-archivos {
+  cursor: pointer;
+}
+
+.mantine-Select-input:hover {
+  border-color: var(--mantine-color-anchor);
+}
+
+/* Cada opción es un recuadro completo que se puede pulsar. */
+.mantine-Radio-root {
+  position: relative;
+  padding: 12px 16px;
+  border: 2px solid var(--gg-borde);
+  border-radius: var(--mantine-radius-lg);
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.mantine-Radio-label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.mantine-Radio-root:hover {
+  transform: translateY(-3px);
+  border-color: var(--mantine-color-anchor);
+  background: rgb(79 157 142 / 14%);
+}
+
+.mantine-Radio-root:has(input:checked) {
+  border-color: #08758a;
+  background: #08758a;
+}
+
+.mantine-Radio-root:has(input:checked) .mantine-Radio-label {
+  color: #fff;
+  font-weight: 700;
+}
+
+.mantine-Radio-root:has(input:checked) .mantine-Radio-radio {
+  border-color: #fff;
+}
+
+.mantine-Radio-root:has(input:focus-visible) {
+  outline: 2px solid var(--mantine-color-anchor);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mantine-Radio-root {
+    transition: none;
+  }
+}
+
+.gg-archivos.mantine-Button-root {
+  height: 52px;
+  border: 2px dashed var(--mantine-color-anchor);
+  border-radius: var(--mantine-radius-default);
+  background: rgb(79 157 142 / 10%);
+  color: var(--mantine-color-anchor);
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+.gg-archivos.mantine-Button-root:hover {
+  transform: translateY(-3px);
+  border-style: solid;
+  background: rgb(79 157 142 / 24%);
+}
+
+.gg-archivos.mantine-Button-root:disabled {
+  transform: none;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Mismo levantamiento que las tarjetas. */
+.gg-levanta {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.gg-levanta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-levanta {
+    transition: none;
+  }
+}
+
+/* El rojo de la marca casi no se lee sobre fondo oscuro. */
+:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-error: #ff9296;
+}
+
+.mantine-InputWrapper-error {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
