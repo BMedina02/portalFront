@@ -12,10 +12,10 @@ import {
 } from "@mantine/core";
 import { useState } from "react";
 import { Link, Navigate, useLocation, useParams } from "react-router";
-import { Cargando, EstadoBadge, PrioridadBadge } from "../components/Comunes";
+import { Cargando, EstadoBadge, PrioridadBadge, TipoBadge } from "../components/Comunes";
 import { useActualizar, useComentar, useSolicitud } from "../hooks";
 import { correoConsultado, misFolios } from "../misFolios";
-import { ESTADOS, TIPOS, type Estado, type Solicitud } from "../types";
+import { ESTADOS, type Estado, type Solicitud } from "../types";
 import { Adjuntos } from "./Adjuntos";
 
 const SIGUIENTE: Record<Estado, string> = {
@@ -86,19 +86,27 @@ function Contenido({ solicitud: s }: { solicitud: Solicitud }) {
         </Button>
       )}
       <div>
-        <Text size="sm" c="marca">
-          #{s.id} · {TIPOS[s.tipo]} · {""}
+        <Text size="sm" c="teal">
+          #{s.id} · {" "}
           <Text
             span
             fw={enSeguimiento ? 900 : undefined}
             c={enSeguimiento ? "yellow" : undefined}
           >
             {s.solicitante}
-          </Text>{" "}
-          {""} · {fecha(s.fechaCreacion)}
+          </Text>{" · "}   
+          <Text
+            span
+            fw={enSeguimiento ? 900 : undefined}
+            c={enSeguimiento ? "violet" : undefined}
+          >
+            {s.correo}
+          </Text>{" · "}  
+          {" "} {fecha(s.fechaCreacion)}
         </Text>
         <Title order={2}>{s.titulo}</Title>
         <Group mt="xs">
+          <TipoBadge tipo={s.tipo} />
           <EstadoBadge estado={s.estado} />
           <PrioridadBadge solicitud={s} />
         </Group>

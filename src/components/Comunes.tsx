@@ -25,7 +25,7 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { SelectorResponsable } from './SelectorResponsable'
 import { useConteo } from '../useConteo'
-import { ESTADOS, TIPOS, prioridad, type Estado, type Solicitud } from '../types'
+import { ESTADOS, TIPOS, prioridad, type Estado, type Solicitud, type Tipo } from '../types'
 
 // Franja de título de cada panel. Lo que va dentro se coloca a la derecha.
 export function Encabezado({
@@ -100,8 +100,16 @@ export function Indicador({
 
 export function EstadoBadge({ estado }: { estado: Estado }) {
   return (
-    <Badge color={ESTADOS[estado].color} variant="light" miw="max-content">
+    <Badge color={ESTADOS[estado].color} variant="outline" miw="max-content">
       {ESTADOS[estado].texto}
+    </Badge>
+  )
+}
+
+export function TipoBadge({ tipo }: { tipo: Tipo }) {
+  return (
+    <Badge color="teal" variant="outline" miw="max-content">
+      {TIPOS[tipo]}
     </Badge>
   )
 }
@@ -216,9 +224,7 @@ export function TablaSolicitudes({
                     <Anchor component={Link} to={`/solicitudes/${s.id}`} fw={500}>
                       {s.titulo}
                     </Anchor>
-                    <Text size="xs" c="dimmed">
-                      {TIPOS[s.tipo]}
-                    </Text>
+                    <TipoBadge tipo={s.tipo} />
                   </Table.Td>
                   <Table.Td>{s.area}</Table.Td>
                   <Table.Td>

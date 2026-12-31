@@ -51,7 +51,18 @@ export interface NuevaSolicitud {
   solucionActual: string
   personasAfectadas: number
   impacto: Nivel
-  urgencia: Nivel
+  // urgencia: Nivel
+}
+
+/** Entrega de la pestaña Documentación. */
+export interface NuevaDocumentacion {
+  nombre: string
+  correo: string
+  area: string
+  url: string
+  docUsuario: Adjunto
+  docTecnica: Adjunto
+  zip: Adjunto | null
 }
 
 export interface Solicitud extends NuevaSolicitud {
@@ -70,10 +81,16 @@ export type CambiosSolicitud = Partial<
   Pick<Solicitud, 'estado' | 'responsable' | 'fechaInicio' | 'fechaEstimada'>
 >
 
-/** Prioridad calculada a partir de impacto y urgencia. */
-export function prioridad({ impacto, urgencia }: { impacto: Nivel; urgencia: Nivel }) {
-  const puntos = impacto * urgencia
-  if (puntos >= 6) return { texto: 'Alta', color: 'violet', puntos }
-  if (puntos >= 3) return { texto: 'Media', color: 'yellow', puntos }
+/** Prioridad calculada a partir del impacto. */
+// export function prioridad({ impacto, urgencia }: { impacto: Nivel; urgencia: Nivel }) {
+//   const puntos = impacto * urgencia
+//   if (puntos >= 6) return { texto: 'Alta', color: 'violet', puntos }
+//   if (puntos >= 3) return { texto: 'Media', color: 'yellow', puntos }
+//   return { texto: 'Baja', color: 'gray', puntos }
+// }
+export function prioridad({ impacto }: { impacto: Nivel }) {
+  const puntos = impacto
+  if (puntos >= 3) return { texto: 'Alta', color: 'violet', puntos }
+  if (puntos >= 2) return { texto: 'Media', color: 'yellow', puntos }
   return { texto: 'Baja', color: 'gray', puntos }
 }

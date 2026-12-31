@@ -19,7 +19,7 @@ export function Adjuntos({ adjuntos }: { adjuntos: Adjunto[] }) {
           )}
           <Button
             size="xs"
-            variant="subtle"
+            variant="light"
             component="a"
             href={a.url}
             download={a.nombre}

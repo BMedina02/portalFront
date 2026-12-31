@@ -33,17 +33,15 @@ import {
   type NuevaSolicitud as Datos,
   type Tipo,
 } from "../types";
+import {
+  areaExistente,
+  leerArchivo,
+  listaAreas,
+  MAX_BYTES,
+  peso,
+} from "../formulario";
 
 const BORRADOR = "portal.borrador";
-// const AREAS = ['Ventas', 'Compras', 'Recursos Humanos', 'Finanzas', 'Operaciones', 'Otra']
-const AREAS = [
-  "Contabilidad",
-  "Nominas",
-  "Recursos Humanos",
-  "Abastecimientos",
-  "Otra",
-];
-
 // Los archivos no se guardan en el borrador.
 type Formulario = Omit<Datos, "adjuntos"> & {
   nombre: string;
@@ -51,26 +49,6 @@ type Formulario = Omit<Datos, "adjuntos"> & {
 };
 
 const MAX_ARCHIVOS = 10;
-const MAX_BYTES = 5 * 1024 * 1024;
-
-const peso = (bytes: number) =>
-  bytes < 1024 * 1024
-    ? `${Math.ceil(bytes / 1024)} KB`
-    : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-
-function leerArchivo(archivo: File) {
-  return new Promise<Adjunto>((resolver, rechazar) => {
-    const lector = new FileReader();
-    lector.onload = () =>
-      resolver({
-        nombre: archivo.name,
-        tamano: archivo.size,
-        url: String(lector.result),
-      });
-    lector.onerror = () => rechazar(lector.error);
-    lector.readAsDataURL(archivo);
-  });
-}
 
 const VACIO: Formulario = {
   nombre: "",
@@ -85,23 +63,7 @@ const VACIO: Formulario = {
   solucionActual: "",
   personasAfectadas: 1,
   impacto: 2,
-  urgencia: 2,
-};
-
-const normalizar = (texto: string) =>
-  texto
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .trim()
-    .toLowerCase();
-
-const SINONIMOS: Record<string, string> = {
-  rh: "Recursos Humanos",
-};
-
-const areaExistente = (texto: string, areas: string[]) => {
-  const escrito = normalizar(texto);
-  return SINONIMOS[escrito] ?? areas.find((a) => normalizar(a) === escrito);
+  // urgencia: 2,
 };
 
 // Campos que se validan en cada paso del asistente.
@@ -130,14 +92,8 @@ function palabras(texto: string) {
 export function NuevaSolicitud() {
   const { data: existentes = [] } = useSolicitudes();
   const crear = useCrear();
-  // Lista fija más las áreas de la base, sin repetir por acentos o mayúsculas; "Otra" va al final.
   const { data: guardadas = [] } = useAreas();
-  const areas = [...AREAS, ...guardadas]
-    .filter((a) => normalizar(a) !== "otra")
-    .filter(
-      (a, i, todas) => todas.findIndex((b) => normalizar(b) === normalizar(a)) === i,
-    )
-    .concat("Otra");
+  const areas = listaAreas(guardadas);
   const [paso, setPaso] = useState(0);
   const [archivos, setArchivos] = useState<File[]>([]);
   const [rechazado, setRechazado] = useState<string | null>(null);
@@ -169,7 +125,7 @@ export function NuevaSolicitud() {
   const form = useForm<Formulario>({
     initialValues: leerBorrador(),
     validate: {
-      // nombre: (v) => (v.trim().length < 3 ? "Escribe tu nombre" : null),
+      nombre: (v) => (v.trim().length < 3 ? "Escribe tu nombre" : null),
       correo: (v) =>
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
           ? null
@@ -180,11 +136,11 @@ export function NuevaSolicitud() {
       otraArea: (v, datos) => {
         if (datos.area !== "Otra") return null;
         if (!v.trim()) return "Escribe tu área";
-        const area = areaExistente(v, areas)
-        return area ? `Ya existe: elige "${area}" en la lista` : null
+        const area = areaExistente(v, areas);
+        return area ? `Ya existe: elige "${area}" en la lista` : null;
         // return AREAS.some((a) => normalizar(a) === normalizar(v))
-          // ? "Esa área ya está en la lista"
-          // : null;
+        // ? "Esa área ya está en la lista"
+        // : null;
       },
       sistema: (v, datos) =>
         datos.tipo !== "sistema_nuevo" && !v.trim()
@@ -283,7 +239,11 @@ export function NuevaSolicitud() {
                   ))}
                 </SimpleGrid>
               </Radio.Group>
-              {/* <TextInput label="Tu nombre" {...form.getInputProps("nombre")} /> */}
+              <TextInput
+                label="Tu nombre"
+                placeholder="Juan Perez"
+                {...form.getInputProps("nombre")}
+              />
               <TextInput
                 type="email"
                 label="Tu correo"
@@ -371,9 +331,9 @@ export function NuevaSolicitud() {
               >
                 <Stack gap="xs" mt="xs">
                   {archivos.map((a, i) => (
-                    <Group key={i} gap="xs" wrap="nowrap">
-                      <IconPaperclip size={16} aria-hidden />
-                      <Text size="sm">
+                    <Group key={i} gap="xs" wrap="nowrap" className="gg-archivo">
+                      <IconPaperclip size={18} aria-hidden />
+                      <Text size="sm" fw={700} truncate flex={1}>
                         {a.name} ({peso(a.size)})
                       </Text>
                       <ActionIcon
@@ -406,14 +366,17 @@ export function NuevaSolicitud() {
                           justify="flex-start"
                           leftSection={<IconPaperclip size={18} aria-hidden />}
                         >
-                          {archivos.length ? "Agregar otro archivo" : "Seleccionar archivos"}
+                          {archivos.length
+                            ? "Agregar otro archivo"
+                            : "Seleccionar archivos"}
                         </Button>
                       )}
                     </FileButton>
                   )}
                   {archivos.length > 0 && (
                     <Text size="sm" c={errorArchivos ? "red" : "dimmed"}>
-                      Total: {peso(archivos.reduce((t, a) => t + a.size, 0))} de 5 MB
+                      Total: {peso(archivos.reduce((t, a) => t + a.size, 0))} de
+                      5 MB
                     </Text>
                   )}
                 </Stack>
@@ -430,11 +393,11 @@ export function NuevaSolicitud() {
                     "¿Qué tanto afecta al trabajo?",
                     ["Poco", "Bastante", "Lo detiene"],
                   ],
-                  [
-                    "urgencia",
-                    "¿Para cuándo lo necesitas?",
-                    ["Puede esperar", "Este mes", "Ya"],
-                  ],
+                  // [
+                    // "urgencia",
+                    // "¿Para cuándo lo necesitas?",
+                    // ["Puede esperar", "Este mes", "Ya"],
+                  // ],
                 ] as const
               ).map(([campo, etiqueta, opciones]) => (
                 <Radio.Group
@@ -447,7 +410,18 @@ export function NuevaSolicitud() {
                 >
                   <Group mt="xs">
                     {opciones.map((texto, i) => (
-                      <Radio key={texto} value={String(i + 1)} label={texto} />
+                      <Radio
+                        key={texto}
+                        value={String(i + 1)}
+                        label={texto}
+                        color={p.color}
+                        // Mismos tonos que el aviso de prioridad, en claro y en oscuro.
+                        style={{
+                          "--gg-radio": `var(--mantine-color-${p.color}-light)`,
+                          "--gg-radio-texto": `var(--mantine-color-${p.color}-light-color)`,
+                        }}
+                        iconColor={p.color === "yellow" ? "dark.9" : "white"}
+                      />
                     ))}
                   </Group>
                 </Radio.Group>

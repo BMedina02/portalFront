@@ -19,6 +19,7 @@ export function crearApiHttp(base: string): SolicitudesApi {
     consultar: (folio, correo) => pedir('/seguimiento', 'POST', { folio, correo }),
     crear: (datos, solicitante) =>
       pedir('/solicitudes', 'POST', { ...datos, solicitante }),
+    crearDocumentacion: (datos) => pedir('/documentacion', 'POST', datos),
     actualizar: (id, cambios) => pedir(`/solicitudes/${id}`, 'PATCH', cambios),
     comentar: (id, texto, autor) =>
       pedir(`/solicitudes/${id}/comentarios`, 'POST', { texto, autor }),

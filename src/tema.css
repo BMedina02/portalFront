@@ -250,17 +250,17 @@ h4.mantine-Title-root {
 }
 
 .mantine-Radio-root:has(input:checked) {
-  border-color: #08758a;
-  background: #08758a;
+  border-color: var(--gg-radio-texto, #08758a);
+  background: var(--gg-radio, #08758a);
 }
 
 .mantine-Radio-root:has(input:checked) .mantine-Radio-label {
-  color: #fff;
+  color: var(--gg-radio-texto, #fff);
   font-weight: 700;
 }
 
 .mantine-Radio-root:has(input:checked) .mantine-Radio-radio {
-  border-color: #fff;
+  border-color: var(--gg-radio-texto, #fff);
 }
 
 .mantine-Radio-root:has(input:focus-visible) {
@@ -284,6 +284,16 @@ h4.mantine-Title-root {
   transition:
     transform 0.2s,
     background-color 0.2s;
+}
+
+/* Cada archivo elegido, con el mismo recuadro que el botón de agregar. */
+.gg-archivo {
+  min-height: 52px;
+  padding: 0 var(--mantine-spacing-md);
+  border: 2px dashed var(--mantine-color-anchor);
+  border-radius: var(--mantine-radius-default);
+  background: rgb(79 157 142 / 10%);
+  color: var(--mantine-color-anchor);
 }
 
 .gg-archivos.mantine-Button-root:hover {

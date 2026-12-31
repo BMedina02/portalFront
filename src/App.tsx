@@ -8,8 +8,8 @@ import {
 } from '@mantine/core'
 import { IconCrane, IconMoon, IconSun } from '@tabler/icons-react'
 import { Navigate, Route, Routes } from 'react-router'
+import { Pestanas } from './components/Pestanas'
 import { Detalle } from './pages/Detalle'
-import { NuevaSolicitud } from './pages/NuevaSolicitud'
 import { Seguimiento } from './pages/Seguimiento'
 import { Tablero } from './pages/Tablero'
 
@@ -40,7 +40,7 @@ export default function App() {
       <AppShell.Main>
         {/* Sin menú: cada página se comparte con su propia liga. */}
         <Routes>
-          <Route path="/nueva_solicitud" element={<NuevaSolicitud />} />
+          <Route path="/nueva_solicitud" element={<Pestanas />} />
           <Route path="/seguimiento" element={<Seguimiento />} />
           <Route path="/seguimiento/:id" element={<Detalle />} />
           {/* Administrador: solo entrando por la dirección. Falta protegerlo con login. */}

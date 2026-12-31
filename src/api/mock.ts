@@ -50,6 +50,9 @@ export const apiMock: SolicitudesApi = {
     return solicitud
   },
 
+  // Datos de prueba: la entrega se acepta pero no se guarda.
+  async crearDocumentacion() {},
+
   async crear(datos, solicitante) {
     const lista = leer()
     const ahora = new Date().toISOString()

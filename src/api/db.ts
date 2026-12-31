@@ -60,6 +60,10 @@ export const apiDb: SolicitudesApi = {
     return solicitud
   },
 
+  async crearDocumentacion() {
+    throw new Error('La entrega de documentación no está disponible aquí')
+  },
+
   async crear(datos, solicitante) {
     // Folio consecutivo: suficiente para un demo, no para muchas personas a la vez.
     const lista = await listar()

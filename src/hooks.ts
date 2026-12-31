@@ -1,7 +1,7 @@
 import { notifications } from '@mantine/notifications'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from './api'
-import type { CambiosSolicitud, NuevaSolicitud } from './types'
+import type { CambiosSolicitud, NuevaDocumentacion, NuevaSolicitud } from './types'
 
 export function useSolicitudes() {
   return useQuery({ queryKey: ['solicitudes'], queryFn: () => api.listar() })
@@ -35,6 +35,10 @@ export function useCrear() {
   return useGuardar((v: { datos: NuevaSolicitud; solicitante: string }) =>
     api.crear(v.datos, v.solicitante),
   )
+}
+
+export function useCrearDocumentacion() {
+  return useGuardar((datos: NuevaDocumentacion) => api.crearDocumentacion(datos))
 }
 
 export function useActualizar(id: number) {
